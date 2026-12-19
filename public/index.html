@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's three</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%231a56c4' d='M0 0h3v12H0zM4.5 0h3v12h-3zM9 0h3v12H9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div id="core" role="img"></div>
+  <div class="title"><h1>Today's three</h1><p><span id="date"></span><span id="streak" hidden></span></p></div>
+  <div id="clock" aria-hidden="true"><span id="hm"></span><span id="sec"></span></div>
+  <div id="scale" role="img"></div>
+  <p id="left"></p>
+  <div class="sync"><i id="beat"></i><span id="synced"></span><button id="check">Check now</button></div>
+</header>
+<p id="notice" role="status" hidden></p>
+<main>
+  <section aria-label="Today's questions"><div id="deck"></div><p id="hint">Press 1, 2 or 3 to switch questions.</p></section>
+  <section id="s-revise" aria-labelledby="h-rev" hidden>
+    <h2 id="h-rev">Do you still remember these?</h2>
+    <p class="sub">Say the approach to yourself first, then turn the card to check. Problems return after 3, 7 and 21 days.</p>
+    <div id="cards"></div><p id="waiting" class="sub"></p>
+  </section>
+  <section id="s-quiz" aria-labelledby="h-quiz" hidden>
+    <div class="head"><h2 id="h-quiz">Quiz yourself</h2><p></p><label for="quiz-topic">Topic</label><select id="quiz-topic"></select><button id="quiz-new">New quiz</button></div>
+    <div id="quiz" aria-live="polite"></div>
+  </section>
+  <section id="week" aria-labelledby="h-week">
+    <div class="head"><h2 id="h-week">Your week</h2><p id="range"></p><button id="older" aria-label="Earlier week">‹</button><button id="newer" aria-label="Later week">›</button></div>
+    <div id="summary" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="h-sky">
+    <h2 id="h-sky">Your topics</h2>
+    <p class="sub">The fuller a slice, the stronger you are. Pick any topic to see why.</p>
+    <div id="round"><div id="ring"></div><div id="points"></div></div>
+    <h3 id="h-bars">What needs the most work</h3>
+    <div id="sky" role="group" aria-label="Topics, weakest first"></div>
+    <div id="topic" aria-live="polite"></div>
+    <p id="fresh" class="sub"></p>
+    <details><summary>Show as a table</summary><div id="sky-table"></div></details>
+  </section>
+  <section aria-labelledby="h-heat">
+    <h2 id="h-heat">Your days</h2>
+    <p class="sub">Each day holds its three questions. Pick a day to open them; solving a missed one later still fills it in.</p>
+    <div id="heat"></div>
+    <ul class="key"><li><i class="k on"></i>Solved</li><li><i class="k off"></i>Not solved yet</li><li><i class="k act"></i>Other LeetCode activity</li></ul>
+    <div id="opened" aria-live="polite"></div>
+    <details><summary>Show as a table</summary><div id="heat-table"></div></details>
+  </section>
+  <section id="s-backlog" aria-labelledby="h-back">
+    <h2 id="h-back">From earlier days</h2>
+    <div id="backlog"></div>
+    <details id="more-back"><summary>Show older ones</summary><div id="backlog-old"></div></details>
+  </section>
+  <section id="s-guess" aria-labelledby="h-guess">
+    <h2 id="h-guess">Is this the same problem?</h2>
+    <p class="sub">These notes look like LeetCode problems, but the titles differ.</p>
+    <div id="guesses"></div>
+  </section>
+</main>
+<footer><p id="mail"></p><button id="mail-test" class="text">Send me a test email</button></footer>
+<dialog id="editor" aria-labelledby="ed-h">
+  <div id="ed-shot"></div>
+  <form method="dialog">
+    <h2 id="ed-h">Review the note</h2>
+    <p id="ed-src" class="sub"></p>
+    <div class="pair"><label>Title<input id="ed-title"></label>
+    <label>Folder in DSA<input id="ed-folder" list="folders"></label></div><datalist id="folders"></datalist>
+    <label class="grow">Note<textarea id="ed-text" spellcheck="false"></textarea></label>
+    <p id="ed-err" role="alert"></p>
+    <div class="row"><button type="button" id="ed-save" class="main">Save to Obsidian</button><button type="button" id="ed-close">Keep as draft</button><button type="button" id="ed-again" class="text">Write it again</button></div>
+  </form>
+</dialog>
+<dialog id="review" aria-labelledby="rv-h">
+  <div id="rv-code"><h3>Your code</h3><pre tabindex="0"></pre></div>
+  <div class="page"><h2 id="rv-h"></h2><div id="rv-big"></div><div id="rv-text"></div>
+    <div class="row"><button id="rv-close" class="main">Done</button><button id="rv-again" class="text">Review it again</button></div></div>
+</dialog>
+<div id="tip" hidden></div>
+<p id="toast" role="status"></p>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

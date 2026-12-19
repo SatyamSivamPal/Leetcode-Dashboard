@@ -1,0 +1,5 @@
+# Description of my leetcode-dashboard
+Currently i am trying a dashboard for me first task is to scan all the question that are solve by me in the leetcode profile and from the obsidian which is in my local then create a dashboard from that data and tell me which topic is my weakest one and which topic i need to improve and on the daily basis u will be giving me three question from the weakest topic according to the analysis done by you 
+
+# Details
+This will be the dashboard, and in the dashboard there should be 3 question everyday new and fresh question on my weak topic and also maintain a heatmap if i solved the question mark it green and for that 3 question provide me the problem link in the dashboard and after solving the problem u create a note in the obsidian to create note in obsidian first analyze the past note that are made by me and every you should refresh the question 
